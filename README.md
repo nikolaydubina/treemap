@@ -62,6 +62,18 @@ Size and heat is optional.
 </ delimitered path>,<size>,<heat>
 ```
 
+## Example: File sizes with `find`
+
+Use GNU `find` to send one `path,size` row per regular file, with sizes in bytes:
+
+```bash
+$ find project -type f -printf '%p,%s\n' | treemap > file-sizes.svg
+```
+
+Run this from the directory containing `project/`, so the SVG is written
+outside the tree being scanned. This example assumes paths contain no commas,
+double quotes, or newlines because `find` does not escape them for CSV.
+
 ## Algorithms
 
 * `Squarified` algorithm for treemap layout problem. This is very common algorithm used in Plotly and most of visualization packages. _"Squarified Treemaps", Mark Bruls, Kees Huizing, and Jarke J. van Wijk, 2000_
